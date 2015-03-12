@@ -7,6 +7,12 @@ Two platforms are supported; the native platform compiles for your current platf
 ### Windows
 The premake binary can be found in the tools folder. Run it using: `tools/premake4 --help` to show available actions.
 
+#### Native
 To generate solution files for visual studio 2013, run `tools/premake4 vs2013`, the generate solution file can be found in the _build_ folder.
 
 The script _generate_vs2013.sh_ can be run to automatically generate the solution, if _--open_ is passed as an argument, the solution will automatically open in visual studio.
+
+#### Rpi
+To cross compile for raspberry on windows, you need to generate a makefile using `tools/premake4 gmake`. To compile, run `make -C build config=debug_rpi verbose=false <target>` to compile with debug symbols. Use SensorApp as <target> to compile the main program.
+
+The script _build_rpi.sh_ can also be used to directly compile for the raspberry. If an argument is provided, that target will be compiled, otherwise SensorApp will be used.
